@@ -21,7 +21,7 @@ public abstract class ProcessPersonImport extends SuperResponseServlet {
     private static final Comparator<PersonSport> personSportComparator = new PersonSportPersonId();
     private static final PersonSport personSportSearchObject = new PersonSport();
 
-    CompSeasonPersonSportManager cspsm;
+    protected CompSeasonPersonSportManager cspsm;
 
     protected abstract List<Integer> getParticipantIds() throws SQLException;
     protected abstract void processPersonSport(int personSportId, int nameIndX) throws SQLException;
@@ -43,7 +43,7 @@ public abstract class ProcessPersonImport extends SuperResponseServlet {
             initSpecific(stat, req);
             List<Integer> existingIds = getParticipantIds();
 
-            if (existingIds.size() == 0) {
+            if (existingIds.isEmpty()) {
                 Map<String, Person> personNameMap = getPersonNameMap(stat, Arrays.asList(names));
                 Set<Integer> existingPersonSportIds = new HashSet<>(cspsm.getParticipantIdsCompSeason(compSeasonKey));
 
@@ -67,7 +67,7 @@ public abstract class ProcessPersonImport extends SuperResponseServlet {
                         newPersons.add(p);
                 }
 
-                if (newPersons.size() > 0) {
+                if (!newPersons.isEmpty()) {
                     w.append("<div>The following persons are newly created:</div>\n<br/>\n");
 
                     for (Person p : newPersons) {

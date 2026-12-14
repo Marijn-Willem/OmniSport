@@ -1,7 +1,6 @@
 com.darts.servlet.html.CompSeasonPortal
 com.sportservlet.ajax.CompetitionList
 com.darts.servlet.dispatch.ProcessLeg
-com.darts.servlet.html.CompSeasonPersonImport
 com.sportservlet.dispatch.PrepareProcessManageH2HMatch
 com.sportservlet.ajax.ProcessManagePersonMatch
 com.sportservlet.ajax.ProcessManageDoublesMatch
@@ -11,7 +10,6 @@ com.sportservlet.ajax.MatchMatrixPersonSport
 com.sportservlet.ajax.MatchMatrixDouble
 com.sportservlet.ajax.MatchMatrixTeam
 com.darts.servlet.html.LiveMatch
-com.sportservlet.ajax.ProcessCompSeasonPersonImport
 com.sportservlet.ajax.SeasonList
 com.darts.servlet.html.MatchStats
 com.darts.servlet.html.ManageDartsMatch

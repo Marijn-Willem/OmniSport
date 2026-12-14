@@ -1,4 +1,4 @@
-package com.sportservlet.ajax;
+package com.h2hsports.servlet.ajax;
 
 import com.sports.entity.CompSeasonPhase;
 import com.sports.entity.Person;
@@ -11,6 +11,7 @@ import com.sports.entity.manager.CompSeasonPhaseManager;
 import com.sports.entity.manager.CompSeasonPhasePersonSportManager;
 import com.sports.entity.manager.PersonMatchManager;
 import com.sports.logic.calculation.DbCalculation;
+import com.sportservlet.ajax.ProcessPersonImport;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.sql.SQLException;

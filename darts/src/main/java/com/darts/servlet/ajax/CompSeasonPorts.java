@@ -15,6 +15,5 @@ public class CompSeasonPorts extends SuperResponseServlet {
         Writer w = resp.getWriter();
 
         ServletUtil.writeGenericGoToButton("MatchOverview", compSeasonUrlParameters, "Match Overview", w);
-        ServletUtil.writeGenericGoToButton("CompSeasonPersonImport", compSeasonUrlParameters, "Person import", w);
     }
 }

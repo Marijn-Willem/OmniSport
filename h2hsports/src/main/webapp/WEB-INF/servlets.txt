@@ -1,7 +1,7 @@
 com.h2hsports.servlet.html.SportList
 com.h2hsports.servlet.html.CompSeasonPersonImport
 com.sportservlet.ajax.AddParticipantsToCompSeasonPhase
-com.sportservlet.ajax.ProcessCompSeasonPersonImport
+com.h2hsports.servlet.ajax.ProcessCompSeasonPersonImport
 com.h2hsports.servlet.ajax.ProcessCompSeasonDoublesImport
 com.h2hsports.servlet.html.KnockoutMain
 com.h2hsports.servlet.html.CopyCompSeason

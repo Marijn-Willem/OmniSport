@@ -42,7 +42,7 @@ public class ProcessEventPersonImport extends ProcessPersonImport {
         if (insertEventPartPersonSportForSinglePartEvent) {
            List<CompSeasonEventPartKey> eventPartKeys = new CompSeasonEventPartManager(stat).getCompSeasonEventParts(csek);
            if (eventPartKeys.size() == 1) {
-               csepk = eventPartKeys.get(0);
+               csepk = eventPartKeys.getFirst();
                eventPartPersonSportManager = new EventPartPersonSportManager(stat);
            }
         }
