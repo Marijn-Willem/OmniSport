@@ -5,7 +5,16 @@ let score1 = 501;
 let score2 = 501;
 
 function addScore(person) {
-    const scr = document.getElementById('scr' + person).value;
+    const scr = parseInt(document.getElementById('scr' + person).value);
+    processAddScore(person, scr);
+}
+
+function addFinishScore(person) {
+    const scr = person === 1 ? score1 : score2;
+    processAddScore(person, scr);
+}
+
+function processAddScore(person, scr) {
     const drt = document.getElementById('drt' + person).value;
 
     const p_sc = document.getElementById('p' + person + 'sc');
@@ -13,7 +22,7 @@ function addScore(person) {
     p_sc.value = concatStringsWithDelimiter(p_sc.value, scr + '_' + drt, '|');
 
     if (person === 1) {
-        score1 -= parseInt(scr);
+        score1 -= scr;
 
         if (score1 === 0) {
             document.getElementById('p1w').value = 'true';
@@ -23,7 +32,7 @@ function addScore(person) {
             document.getElementById('sc_cur1').innerHTML = score1;
     }
     else {
-        score2 -= parseInt(scr);
+        score2 -= scr;
 
         if (score2 === 0) {
             document.getElementById('p1w').value = 'false';

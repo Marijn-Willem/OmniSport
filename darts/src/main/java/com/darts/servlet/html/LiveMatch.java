@@ -41,6 +41,9 @@ public class LiveMatch extends SuperHtmlServlet {
         rule = "<tr><td>" + getDartSelect("1") + "</td><td>" + getDartSelect("2") + "</td></tr>\n";
         w.append(rule);
 
+        rule = "<tr><td>" + getFinishScoreButton("1") + "</td><td>" + getFinishScoreButton("2") + "</td></tr>\n";
+        w.append(rule);
+
         rule = "<tr><td>" + getMisDubControls("1") + "</td><td>" + getMisDubControls("2") + "</td></tr>\n";
         w.append(rule);
 
@@ -82,5 +85,9 @@ public class LiveMatch extends SuperHtmlServlet {
 
     private String getScoreButton(String person) {
         return "<input type=\"button\" value=\"Add score\" onclick=\"addScore(" + person + ");\" />";
+    }
+
+    private String getFinishScoreButton(String person) {
+        return "<input type=\"button\" value=\"Add finish score\" onclick=\"addFinishScore(" + person + ");\" />";
     }
 }
