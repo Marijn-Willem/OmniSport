@@ -1,9 +1,23 @@
 const genderIdOpen = -4;
 
+const sportListLoader = new ElementLoader('selSpid', function () {
+    return '/SportList';
+}, function () {
+    setElementValueFromInitStateVar('selSpid', spid);
+    loadCompetitionList();
+});
+
+const competitionListLoader = new ElementLoader('selCid', function () {
+    const spid = document.getElementById('selSpid').value;
+    return !isEmptyOrNull(spid) ? `/CompetitionList?spid=${spid}` : null;
+}, function () { setElementValueFromInitStateVar('selCid', cid); });
+
+function loadSportList() {
+    sportListLoader.loadElement();
+}
+
 function loadCompetitionList() {
-    new ElementLoader('selCid', function() { return '/CompetitionList'; }, function () {
-        setElementValueFromInitStateVar('selCid', cid);
-    }).loadElement();
+    competitionListLoader.loadElement();
 }
 
 function getProcessUrl() {
@@ -35,18 +49,15 @@ function initManageCompetition() {
 }
 
 function goToManageCompetition() {
-    const cid = document.getElementById('selCid').value;
-
-    if (cid !== null)
-        window.location.href = path + '/ManageCompetition?cid=' + cid + '&md=u';
+    goToCompetitionLink('ManageCompetition', 'md=u');
 }
 
 function goToCompSeasonManagementPortal() {
-    goToCompetitionLink('CompSeasonManagementPortal');
+    goToCompetitionLink('CompSeasonManagementPortal', null);
 }
 
 function goToCompDivisionPortal() {
-    goToCompetitionLink('CompDivisionPortal');
+    goToCompetitionLink('CompDivisionPortal', null);
 }
 
 function handleSelectSportId() {
@@ -73,9 +84,14 @@ function handleCheckDomestic() {
     }
 }
 
-function goToCompetitionLink(link) {
+function goToCompetitionLink(link, additionalParams) {
     const cid = document.getElementById('selCid').value;
 
-    if (cid !== null)
-        window.location.href = path + '/' + link + '?cid=' + cid;
+    if (!isEmptyOrNull(cid)) {
+        let params = `cid=${cid}`;
+        if (!isEmptyOrNull(additionalParams))
+            params += `&${additionalParams}`;
+
+        goToUrl(link, params);
+    }
 }

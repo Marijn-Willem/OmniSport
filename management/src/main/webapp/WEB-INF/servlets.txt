@@ -81,7 +81,7 @@ com.management.servlet.html.ManagePhaseType
 com.management.servlet.ajax.ProcessManageNoCountResult
 com.management.servlet.html.EntityPortal
 com.management.servlet.html.GeoTypePortal
-com.management.servlet.ajax.CompetitionList
+com.sportservlet.ajax.CompetitionList
 com.management.servlet.html.NoCountResultPortal
 com.management.servlet.html.ManageEventPartName
 com.sportservlet.ajax.SeasonList
