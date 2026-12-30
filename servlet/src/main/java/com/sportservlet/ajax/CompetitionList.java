@@ -29,7 +29,8 @@ public class CompetitionList extends SuperResponseServlet {
                     Util.getStringBetweenBracketsOrEmptyString(Gender.getGenderNameFromId(competition.getGenderId())),
                     " - ");
 
-            ServletUtil.writeOption(competition.getId(), text, resp.getWriter());
+            String klass = competition.isH2hDouble() ? "h2hd" : null;
+            ServletUtil.writeOption(competition.getId(), text, klass, resp.getWriter());
         }
     }
 }

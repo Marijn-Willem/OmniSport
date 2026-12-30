@@ -1,4 +1,3 @@
-com.flush.servlet.ajax.CompetitionListNoH2HDouble
 com.flush.servlet.ajax.CompSeasonPersonSportList
 com.flush.servlet.ajax.FlushClientAlias
 com.flush.servlet.ajax.FlushCompSeason

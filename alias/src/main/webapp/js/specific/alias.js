@@ -166,15 +166,7 @@ function loadEquipeNameList() {
 }
 
 function removeNonAlcifoSports() {
-    const options = document.getElementById('selSpid').options;
-    const indicesToDelete = [];
-
-    for (let i = 0; i < options.length; i++)
-        if (options[i].className !== 'alcifo')
-            indicesToDelete.push(i);
-
-    for (let i = indicesToDelete.length - 1; i >= 0; i--)
-        options.remove(indicesToDelete[i]);
+    removeOptions('selSpid', opt => opt.className !== 'alcifo');
 }
 
 function goToEntityInstanceAliasPortal(eidFunc) {

@@ -8,8 +8,16 @@ import java.util.Map;
 
 public class ServletUtil {
     public static void writeOption(int value, String text, Writer w) throws IOException {
+        writeOption(value, text, null, w);
+    }
+
+    public static void writeOption(int value, String text, String klass, Writer w) throws IOException {
         w.append("<option value=\"");
         w.append(Integer.toString(value));
+        if (klass != null) {
+            w.append("\" class=\"");
+            w.append(klass);
+        }
         w.append("\">");
         w.append(text);
         w.append("</option>\n");

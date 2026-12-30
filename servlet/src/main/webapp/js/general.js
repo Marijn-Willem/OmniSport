@@ -107,6 +107,18 @@ function getSelectedOption(selectId) {
     return null;
 }
 
+function removeOptions(selectId, cond) {
+    const options = document.getElementById(selectId).options;
+    const indicesToDelete = [];
+
+    for (let i = 0; i < options.length; i++)
+        if (cond(options[i]))
+            indicesToDelete.push(i);
+
+    for (let i = indicesToDelete.length - 1; i >= 0; i--)
+        options.remove(indicesToDelete[i]);
+}
+
 function encodeURL(text) {
     return text
         .replace(/\|/g, '%7C')
