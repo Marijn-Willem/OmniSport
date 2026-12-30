@@ -17,12 +17,14 @@ public class ManageFlushCompSeason extends ManageFlush {
     void processSpecific(Statement stat, HttpServletRequest req, HttpServletResponse res) throws IOException {
         Writer w = res.getWriter();
 
-        w.append("<select id=\"cid\" onchange=\"loadSeasonList();\">\n</select><br/>\n");
-        w.append("<select id=\"sid\">\n</select><br/>\n");
+        w.append("<select id=\"selSpid\" onchange=\"loadCompetitionList();\">\n</select><br/>\n");
+        w.append("<select id=\"selCid\" onchange=\"loadSeasonList();\">\n</select><br/>\n");
+        w.append("<select id=\"selSid\">\n</select><br/>\n");
     }
 
     @Override
     public void initSpecificProperties(HttpServletRequest req) {
+        jsList.add("competition");
         jsSpecificList.add("compseason");
     }
 }

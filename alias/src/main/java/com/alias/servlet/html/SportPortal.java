@@ -9,14 +9,14 @@ import java.sql.Statement;
 public class SportPortal extends SuperHtmlServlet {
     @Override
     protected void writeBodyTag(Writer w) throws IOException {
-        w.append("<body onload=\"loadSportList();\">\n");
+        w.append("<body onload=\"loadSportListAlias();\">\n");
     }
 
     @Override
     void processSpecific(HttpServletRequest req, HttpServletResponse res) throws IOException {
         Writer w = res.getWriter();
 
-        w.append("<select id=\"spid\"></select><br/>\n");
+        w.append("<select id=\"selSpid\"></select><br/>\n");
         w.append("<input type=\"button\" onclick=\"goToAliasPortal(getSportId);\" value=\"Manage Aliases\" /><br/>\n");
     }
 

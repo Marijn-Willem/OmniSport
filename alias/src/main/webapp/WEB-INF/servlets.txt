@@ -24,7 +24,7 @@ com.alias.servlet.ajax.GetClubIdByName
 com.sportservlet.ajax.ClubListByName
 com.alias.servlet.html.EntityPortal
 com.alias.servlet.ajax.AliasList
-com.alias.servlet.ajax.CompetitionList
+com.sportservlet.ajax.CompetitionList
 com.alias.servlet.ajax.DeleteAlias
 com.alias.servlet.dispatch.PrepareGeoForEntityInstancePortal
 com.sportservlet.ajax.DisciplinePartList

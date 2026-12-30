@@ -6,7 +6,8 @@ import java.io.Writer;
 public class ManageFlushEntityInstanceCompSeason extends ManageFlushEntityInstanceNonCompSeason {
     @Override
     void writeSpecificFields(Writer w) throws IOException {
-        w.append("<select id=\"cid\" onchange=\"loadSeasonList();\">\n</select><br/>\n");
-        w.append("<select id=\"sid\">\n</select><br/>\n");
+        w.append("<select id=\"selSpid\" onchange=\"loadCompetitionList();\">\n</select><br/>\n");
+        w.append("<select id=\"selCid\" onchange=\"loadSeasonList();\">\n</select><br/>\n");
+        w.append("<select id=\"selSid\">\n</select><br/>\n");
     }
 }

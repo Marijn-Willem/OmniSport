@@ -1,9 +1,5 @@
-const competitionLoader = new ElementLoader('cid', function () {
-    return '/CompetitionListFull';
-}, loadSeasonList);
-
-const seasonLoader = new ElementLoader('sid', function () {
-    const cid = document.getElementById('cid').value;
+const seasonLoader = new ElementLoader('selSid', function () {
+    const cid = document.getElementById('selCid').value;
 
     return !isEmptyOrNull(cid) ? '/SeasonList?cid=' + cid : null;
 }, null);
@@ -12,16 +8,18 @@ const nocLoader = new ElementLoader('nid', function () {
     return '/NocList';
 }, null);
 
+callBackLoadCompetition = () => loadSeasonList();
+
 function getFlushUrl() {
     const en = document.getElementById('en').value;
     const eas = getEntityAsString();
 
-    const cidSel = document.getElementById('cid');
-    const sidSel = document.getElementById('sid');
+    const selCid = document.getElementById('selCid');
+    const selSid = document.getElementById('selSid');
 
-    if (cidSel !== null && sidSel !== null) {
-        const cid = cidSel.value;
-        const sid = sidSel.value;
+    if (selCid !== null && selSid !== null) {
+        const cid = selCid.value;
+        const sid = selSid.value;
 
         return !isEmptyOrNull(cid) && !isEmptyOrNull(sid) ?
             '/FlushEntityInstanceCompSeason?cid=' + cid + '&sid=' + sid + '&en=' + en + '&eas=' + eas : null;
@@ -31,13 +29,9 @@ function getFlushUrl() {
 
 function init() {
     loadNocList();
-    if (document.getElementById('cid') !== null)
-        loadCompetitionList();
+    if (document.getElementById('selSpid') !== null)
+        loadSportList();
     setVisibility();
-}
-
-function loadCompetitionList() {
-    competitionLoader.loadElement();
 }
 
 function loadSeasonList() {

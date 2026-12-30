@@ -1,8 +1,8 @@
-const sportListLoaderAlias = new ElementLoader('spid', function () {
+const sportListLoaderAlias = new ElementLoader('selSpid', function () {
     return '/SportList';
 }, null);
 
-const alcifoSportListLoader = new ElementLoader('spid', function () {
+const alcifoSportListLoader = new ElementLoader('selSpid', function () {
     return '/SportList';
 }, function () {
    removeNonAlcifoSports();
@@ -11,31 +11,27 @@ const alcifoSportListLoader = new ElementLoader('spid', function () {
 });
 
 const sportDisciplineListLoader = new ElementLoader('did', function () {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     return '/SportDisciplineList?spid=' + spid;
 }, loadDisciplinePartList);
 
 const sportEventListLoader = new ElementLoader('eid', function () {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     return '/SportEventList?spid=' + spid;
 }, loadEventPartList);
 
 const disciplinePartListLoader = new ElementLoader('dpid', function () {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     const did = document.getElementById('did').value;
 
     return '/DisciplinePartList?spid=' + spid + '&did=' + did;
 }, null);
 
 const eventPartListLoader = new ElementLoader('epid', function () {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     const eid = document.getElementById('eid').value;
 
     return '/SportEventPartList?spid=' + spid + '&eid=' + eid;
-}, null);
-
-const competitionListLoader = new ElementLoader('cid', function () {
-    return '/CompetitionList';
 }, null);
 
 const aliasListLoader = new ElementLoader('aid', function () {
@@ -87,7 +83,7 @@ const equipeListByNameLoader = new ElementLoader('tbl_eqn', function () {
     return '/EquipeListByName?nm=' + nm;
 }, null);
 
-function loadSportList() {
+function loadSportListAlias() {
     sportListLoaderAlias.loadElement();
 }
 
@@ -96,21 +92,21 @@ function loadAlcifoSportList() {
 }
 
 function loadSportDisciplineList() {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
 
     if (!isEmptyOrNull(spid) && document.getElementById('did') !== null)
         sportDisciplineListLoader.loadElement();
 }
 
 function loadSportEventList() {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
 
     if (!isEmptyOrNull(spid) && document.getElementById('eid') !== null)
         sportEventListLoader.loadElement();
 }
 
 function loadDisciplinePartList() {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     const did = document.getElementById('did').value;
 
     if (!isEmptyOrNull(spid) && !isEmptyOrNull(did) && document.getElementById('dpid') !== null)
@@ -118,10 +114,10 @@ function loadDisciplinePartList() {
 }
 
 function loadEventPartList() {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     const eid = document.getElementById('eid').value;
 
-    if (!isEmptyOrNull(spid) && !isEmptyOrNull('eid') && document.getElementById('epid') !== null)
+    if (!isEmptyOrNull(spid) && !isEmptyOrNull(eid) && document.getElementById('epid') !== null)
         eventPartListLoader.loadElement();
 }
 
@@ -170,7 +166,7 @@ function loadEquipeNameList() {
 }
 
 function removeNonAlcifoSports() {
-    const options = document.getElementById('spid').options;
+    const options = document.getElementById('selSpid').options;
     const indicesToDelete = [];
 
     for (let i = 0; i < options.length; i++)
@@ -235,11 +231,11 @@ function deleteAlias() {
 }
 
 function getSportId() {
-    return document.getElementById('spid').value;
+    return document.getElementById('selSpid').value;
 }
 
 function getCompetitionId() {
-    return document.getElementById('cid').value;
+    return document.getElementById('selCid').value;
 }
 
 function getActionTypeId() {
@@ -251,21 +247,21 @@ function getStatTypeId() {
 }
 
 function getSportDisciplineKey() {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     const did = document.getElementById('did').value;
 
     return !isEmptyOrNull(spid) && !isEmptyOrNull(did) ? spid + '_' + did : null;
 }
 
 function getSportEventKey() {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     const eid = document.getElementById('eid').value;
 
     return !isEmptyOrNull(spid) && !isEmptyOrNull(eid) ? spid + '_' + eid : null;
 }
 
 function getDisciplinePartKey() {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     const did = document.getElementById('did').value;
     const dpid = document.getElementById('dpid').value;
 
@@ -273,7 +269,7 @@ function getDisciplinePartKey() {
 }
 
 function getEventPartKey() {
-    const spid = document.getElementById('spid').value;
+    const spid = document.getElementById('selSpid').value;
     const eid = document.getElementById('eid').value;
     const epid = document.getElementById('epid').value;
 

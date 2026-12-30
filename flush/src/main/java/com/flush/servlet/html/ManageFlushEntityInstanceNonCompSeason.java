@@ -44,6 +44,7 @@ public class ManageFlushEntityInstanceNonCompSeason extends ManageFlush {
         jsList.add("geo");
         jsList.add("club");
         jsList.add("equipe");
+        jsList.add("competition");
         jsSpecificList.add("entityinstance");
     }
 

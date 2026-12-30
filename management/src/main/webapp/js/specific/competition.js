@@ -1,24 +1,7 @@
 const genderIdOpen = -4;
 
-const sportListLoader = new ElementLoader('selSpid', function () {
-    return '/SportList';
-}, function () {
-    setElementValueFromInitStateVar('selSpid', spid);
-    loadCompetitionList();
-});
-
-const competitionListLoader = new ElementLoader('selCid', function () {
-    const spid = document.getElementById('selSpid').value;
-    return !isEmptyOrNull(spid) ? `/CompetitionList?spid=${spid}` : null;
-}, function () { setElementValueFromInitStateVar('selCid', cid); });
-
-function loadSportList() {
-    sportListLoader.loadElement();
-}
-
-function loadCompetitionList() {
-    competitionListLoader.loadElement();
-}
+callBackLoadSport = () => setElementValueFromInitStateVar('selSpid', spid);
+callBackLoadCompetition = () => setElementValueFromInitStateVar('selCid', cid);
 
 function getProcessUrl() {
     const cid = getValueFromElementByName('inpUpd');

@@ -12,6 +12,7 @@ import java.sql.Statement;
 public class CompetitionPortal extends SuperHtmlServlet {
     @Override
     public void initSpecificProperties(HttpServletRequest req) {
+        jsList.add("competition");
         jsSpecificList.add("competition");
     }
 

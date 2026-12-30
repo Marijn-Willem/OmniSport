@@ -9,14 +9,15 @@ import java.sql.Statement;
 public class CompetitionPortal extends SuperHtmlServlet {
     @Override
     protected void writeBodyTag(Writer w) throws IOException {
-        w.append("<body onload=\"loadCompetitionList();\">\n");
+        w.append("<body onload=\"loadSportList();\">\n");
     }
 
     @Override
     void processSpecific(HttpServletRequest req, HttpServletResponse res) throws IOException {
         Writer w = res.getWriter();
 
-        w.append("<select id=\"cid\">\n</select><br/>\n");
+        w.append("<select id=\"selSpid\" onchange=\"loadCompetitionList();\">\n</select><br/>\n");
+        w.append("<select id=\"selCid\">\n</select><br/>\n");
         w.append("<input type=\"button\" onclick=\"goToAliasPortal(getCompetitionId);\" value=\"Manage Aliases\" /><br/>\n");
     }
 
@@ -27,6 +28,6 @@ public class CompetitionPortal extends SuperHtmlServlet {
 
     @Override
     public void initSpecificProperties(HttpServletRequest req) {
-
+        jsList.add("competition");
     }
 }

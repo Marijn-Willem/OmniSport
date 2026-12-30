@@ -16,7 +16,7 @@ public class SportDisciplinePortal extends SuperHtmlServlet {
     void processSpecific(HttpServletRequest req, HttpServletResponse res) throws IOException {
         Writer w = res.getWriter();
 
-        w.append("<select id=\"spid\" onchange=\"loadSportDisciplineList();\">\n</select><br/>\n");
+        w.append("<select id=\"selSpid\" onchange=\"loadSportDisciplineList();\">\n</select><br/>\n");
         w.append("<select id=\"did\">\n</select><br/>\n");
         w.append("<input type=\"button\" onclick=\"goToAliasPortal(getSportDisciplineKey);\" value=\"Manage Aliases\" /><br/>");
     }

@@ -14,7 +14,7 @@ com.flush.servlet.html.ManageFlushEntityInstanceNonCompSeason
 com.flush.servlet.html.ManageFlushPersonSport
 com.flush.servlet.html.ManageFlushSport
 com.sportservlet.ajax.ClubListByName
-com.sportservlet.ajax.CompetitionListFull
+com.sportservlet.ajax.CompetitionList
 com.sportservlet.ajax.GeoNameList
 com.sportservlet.ajax.NocList
 com.sportservlet.ajax.PersonSearchList
